@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+           
+            display: flex;
+            flex-direction: column-reverse;
+        }
+       
+        body img {
+            width: 200px;
+        }
+        body button {
+            background: green;
+            color: rgba(255, 255, 255, 0.836);
+            padding: 1em 4em;
+            border-radius: 7px;
+            border: none;
+            width: 50%;
+            margin: 0 auto;
+            font-size: 20px;
+        }
+        .images-container {
+            width: 70%;
+            height: 300px;
+            border: 1.5px solid #5c5c5ca8;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 30px auto;
+        }
+        img {
+    width: 200px;
+    opacity: 1;
+    transition: opacity 0.5s ease;
+    }
+
+    .fade {
+    opacity: 0;
+     }
+    </style>
+</head>
+<body>
+    
+    <button onclick="btn()">Click</button>
+   <div class="images-container"></div>
+
+    
+    <script>
+
+    let images = ["apple.png", "cherry.png", "coconut.png"];
+
+    let currentIndex = 0;
+
+    const imagesContainer = document.querySelector(".images-container");
+    imagesContainer.innerHTML = `<img src="${images[currentIndex]}">`;
+
+    function btn() {
+    const img = document.querySelector(".images-container img");
+
+    img.classList.add("fade");
+
+    setTimeout(() => {
+        currentIndex++;
+
+        if (currentIndex >= images.length) {
+            currentIndex = 0;
+        }
+
+        img.src = images[currentIndex];
+
+        img.classList.remove("fade");
+    }, 300);
+}
+
+    </script>
+</body>
+</html>
